@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Study in Home</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/assets/pdfjs/pdf.min.js"></script>
+  <style>
+    :root{--navy:#172d55;--navy2:#234873;--cream:#f4f1ea;--paper:#fffdf8;--yellow:#f2cd5c;--orange:#e59d43;--ink:#1b2a43;--muted:#7b8798;--line:#e5dfd2;--success:#dff2e6}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Tahoma,"Arial",sans-serif;color:var(--ink);background:var(--cream);background-size:cover;background-position:center;background-attachment:fixed}
+    body.with-bg:before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(244,241,234,.92);backdrop-filter:blur(2px)}
+    button,input,textarea,select{font-family:inherit}
+    button{cursor:pointer}
+    .shell{max-width:1180px;margin:auto;padding:22px 28px 44px}
+    .topbar{height:66px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--navy)}
+    .brand-icon{width:43px;height:43px;border:3px solid var(--navy);border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-size:20px}
+    .top-actions{display:flex;align-items:center;gap:8px}
+    .avatar{width:42px;height:42px;border-radius:50%;background:#cad6e4;display:grid;place-items:center;font-size:21px}
+    .mini-btn{border:1px solid #d8dfE8;background:#fff;color:var(--navy);border-radius:11px;min-height:40px;padding:7px 11px;font-weight:700}
+
+    .intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#f7f4ec;transition:.5s}
+    .intro.done{opacity:0;visibility:hidden;pointer-events:none}
+    .dua{width:min(680px,94vw);background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:30px;text-align:center;box-shadow:0 24px 70px rgba(23,45,85,.15);animation:duaIn .6s ease-out}
+    @keyframes duaIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+    .dua h2{margin:8px 0 12px;color:var(--navy)}
+    .dua p{line-height:2.1;margin:8px 0}
+    .primary{border:0;border-radius:12px;background:var(--yellow);color:#263650;font-weight:800;min-height:46px;padding:10px 18px}
+    .dua .primary{margin-top:12px;min-width:190px}
+
+    .tool-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 18px;padding:8px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.86);box-shadow:0 8px 24px rgba(31,46,73,.05);backdrop-filter:blur(12px)}
+    .tool-nav button{border:0;border-radius:12px;background:transparent;color:#697589;min-height:62px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;transition:.22s;overflow:hidden;position:relative}
+    .tool-nav button:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.9) 50%,transparent 75%);transform:translateX(-130%);transition:.55s}
+    .tool-nav button:hover:before{transform:translateX(130%)}
+    .tool-nav button:hover{transform:translateY(-2px);color:var(--navy)}
+    .tool-nav button.active{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(23,45,85,.16)}
+    .nav-icon{width:34px;height:34px;border-radius:10px;background:#edf2f7;color:var(--navy);display:grid;place-items:center}
+    .tool-nav button.active .nav-icon{background:var(--yellow);animation:iconBounce 1.7s ease-in-out infinite}
+    @keyframes iconBounce{50%{transform:translateY(-3px) rotate(-4deg)}}
+
+    .hero{position:relative;min-height:280px;border-radius:28px;overflow:hidden;background:linear-gradient(90deg,rgba(23,45,85,.96) 0%,rgba(23,45,85,.80) 50%,rgba(23,45,85,.08) 100%);box-shadow:0 18px 44px rgba(27,42,67,.14);animation:heroIn .65s ease-out}
+    @keyframes heroIn{from{opacity:0;transform:translateY(16px) scale(.985)}}
+    .hero-copy{position:relative;z-index:2;width:52%;padding:38px 42px;color:#fff}
+    .hero-copy small{color:#f3d77e;font-weight:800}
+    .hero-copy h1{font-size:38px;line-height:1.25;margin:10px 0}
+    .hero-copy p{line-height:1.9;color:#dde7f4;margin:0}
+    .hero-actions{display:flex;gap:10px;margin-top:20px}
+    .secondary{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;border-radius:12px;min-height:46px;padding:10px 16px;font-weight:800}
+    .hero-art{position:absolute;inset:0 0 0 auto;width:52%}
+    .desk{position:absolute;right:3%;bottom:-6%;width:88%;height:73%;background:#806147;clip-path:polygon(0 100%,12% 18%,87% 18%,100% 100%)}
+    .board{position:absolute;right:14%;bottom:34%;width:66%;height:48%;background:#efe6c9;border:10px solid #5a3d2d;border-radius:4px}
+    .book{position:absolute;right:31%;bottom:8%;width:30%;height:14%;background:var(--yellow);border-radius:3px 3px 12px 12px;transform:skew(-8deg)}
+    .lamp{position:absolute;left:17%;bottom:7%;width:5%;height:62%;background:#263c61;transform:rotate(10deg)}
+    .lamp:before{content:"";position:absolute;width:92px;height:48px;right:-70px;top:-20px;background:var(--yellow);border-radius:55px 55px 8px 8px;transform:rotate(-10deg)}
+
+    .grid{display:grid;grid-template-columns:1fr 330px;gap:22px;margin-top:22px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(45,52,66,.06);transition:.25s}
+    .card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(45,52,66,.1)}
+    .upload-card,.side{padding:22px}
+    .card-title{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:18px}
+    .icon-box{width:36px;height:36px;border-radius:10px;background:#edf2f7;color:var(--navy);display:grid;place-items:center}
+    .drop{min-height:145px;border:2px dashed #b8c3d1;border-radius:16px;background:#fafaf7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer}
+    .drop.drag{background:#edf4ff;border-color:var(--navy2)}
+    .drop input{display:none}
+    .drop strong{margin-top:7px}.drop span{color:var(--muted);font-size:12px;margin-top:5px}
+    .divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:#98a0aa;font-size:12px}.divider:before,.divider:after{content:"";height:1px;background:#e1ddd4;flex:1}
+    textarea,select{width:100%;border:1px solid #dce1e7;border-radius:12px;background:#fff;padding:12px 13px;outline:none}
+    textarea:focus,select:focus{border-color:#668ab1;box-shadow:0 0 0 3px rgba(49,93,146,.08)}
+    #lesson{min-height:92px;resize:vertical}
+    .start-row{display:flex;gap:10px;margin-top:12px}.start-row select{max-width:150px}.start-row .primary{flex:1}
+    .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .tool{border:1px solid #e6e1d7;border-radius:14px;background:#fff;min-height:94px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--ink)}
+    .tool i{width:38px;height:38px;border-radius:50%;background:#edf2f7;display:grid;place-items:center;font-style:normal}
+    .tool span{font-weight:800;font-size:13px}
+    .progress{height:7px;border-radius:999px;background:#edf1f4;overflow:hidden;margin-top:14px}.progress div{height:100%;width:36%;background:var(--orange)}
+    .progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}
+
+    .result{display:none;margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;line-height:2}
+    .result.show{display:block}
+    .result h3{color:var(--navy);margin:8px 0}
+    mark,.highlight{background:#ffe66d;border-radius:4px;padding:0 4px}
+    .step-card{border:1px solid #e1e5e9;border-radius:18px;background:#fff;padding:20px;min-height:150px;box-shadow:0 10px 25px rgba(23,45,85,.07);animation:stepIn .35s}
+    @keyframes stepIn{from{opacity:0;transform:translateX(18px)}}
+    .step-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.step-badge{background:#edf2f7;color:var(--navy);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+    .step-progress{height:7px;border-radius:999px;background:#edf1f4;overflow:hidden;margin-top:12px}.step-progress div{height:100%;background:var(--yellow)}
+    .step-controls{display:flex;gap:10px;margin-top:14px}.step-controls button{flex:1}
+    .quiz{display:grid;gap:12px}.question{border:1px solid #e4e0d5;border-radius:14px;padding:14px}.options{display:grid;gap:8px;margin-top:8px}.option{border:1px solid #dde2e8;background:#fff;border-radius:10px;padding:9px 12px;text-align:start}.option.correct{background:var(--success);border-color:#73a985}.option.wrong{background:#f6dddd;border-color:#cf8d8d}
+
+    .intro-dua{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#f7f4ec}
+    .intro-dua.done{opacity:0;visibility:hidden;pointer-events:none;transition:.5s}
+    .analysis-loader{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(244,241,234,.92);backdrop-filter:blur(10px)}
+    .analysis-loader.show{display:grid}
+    .loader-card{width:min(420px,88vw);background:#fffdf8;border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center;box-shadow:0 22px 60px rgba(23,45,85,.14)}
+    .loader-ring{--p:0deg;width:130px;height:130px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fffdf8 57%,transparent 59%),conic-gradient(var(--yellow) var(--p),#e8edf3 0);color:var(--navy);font-size:28px;font-weight:800}
+    .loader-done{display:none;width:min(210px,70%);max-height:150px;object-fit:contain;margin:0 auto 8px}
+    .loader-card.done .loader-ring{display:none}.loader-card.done .loader-done{display:block}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,100px);background:var(--navy);color:#fff;border-radius:999px;padding:11px 18px;transition:.25s;z-index:110}.toast.show{transform:translate(-50%,0)}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.hero-copy{width:58%}.hero-art{width:48%}}
+    @media(max-width:620px){
+      .shell{padding:12px 12px 35px}.topbar{height:58px}.brand{font-size:17px}.avatar{display:none}.mini-btn{font-size:11px}
+      .tool-nav{gap:5px;padding:6px}.tool-nav button{min-height:58px;flex-direction:column;gap:3px;font-size:11px;padding:4px}.nav-icon{width:28px;height:28px}
+      .hero{min-height:370px}.hero-copy{width:100%;padding:28px 22px}.hero-copy h1{font-size:29px}.hero-copy p{max-width:280px}.hero-art{width:72%;height:43%;top:auto}
+      .grid{gap:14px;margin-top:14px}.upload-card,.side{padding:14px}.start-row{flex-wrap:wrap}.start-row select{max-width:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-dua" id="introDua">
+    <div class="dua">
+      <div class="icon-box" style="margin:auto">🤲</div>
+      <h2>دعاء المذاكرة</h2>
+      <p>اللهم افتح علينا فهمك، ويسّر لنا العلم، وارزقنا الحفظ والفهم والتوفيق.</p>
+      <p>اللهم علمنا ما ينفعنا، وانفعنا بما علمتنا، وزدنا علماً نافعا يا كريم.</p>
+      <button class="primary" id="enterApp">ابدأ المذاكرة</button>
+    </div>
+  </div>
+  <div class="analysis-loader" id="analysisLoader">
+    <div class="loader-card">
+      <div class="loader-ring" id="loaderRing">0%</div>
+      <img class="loader-done" id="doneImage" alt="تم الانتهاء">
+      <h3>بنجهز الدرس لك</h3>
+      <p id="loaderHint">بقرأ النص وأرتب الوحدات بدقة...</p>
+    </div>
+  </div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon">📖</div>Study in Home</div>
+      <div class="top-actions"><button class="mini-btn" id="bgButton">🖼️ الخلفية</button><input id="bgFile" type="file" accept="image/*" hidden><div class="avatar">👤</div></div>
+    </header>
+    <nav class="tool-nav">
+      <button class="active" data-mode="summary"><span class="nav-icon">≡</span><span>تلخيص الدرس</span></button>
+      <button data-mode="quiz"><span class="nav-icon">؟</span><span>امتحان سريع</span></button>
+      <button data-mode="explain"><span class="nav-icon">◉</span><span>شرح وحدة بوحدة</span></button>
+      <button data-mode="points"><span class="nav-icon">✓</span><span>أهم النقاط</span></button>
+    </nav>
+    <section class="hero">
+      <div class="hero-copy">
+        <small>منصة المذاكرة الذكية</small>
+        <h1>راجع دروسك بذكاء وهدوء</h1>
+        <p>ارفع الدرس أو الصق النص، وخد شرحاً ووحدات وامتحاناً مرتباً من المادة نفسها.</p>
+        <div class="hero-actions"><button class="primary" id="startButton">ابدأ المذاكرة</button><button class="secondary" id="focusButton">جلسة تركيز 25 د</button></div>
+      </div>
+      <div class="hero-art"><div class="board"></div><div class="desk"></div><div class="book"></div><div class="lamp"></div></div>
+    </section>
+    <div class="grid">
+      <section class="card upload-card" id="upload">
+        <h2 class="card-title"><span class="icon-box">＋</span>أضف درساً جديداً</h2>
+        <label class="drop" id="drop">
+          <input id="file" type="file" accept=".pdf,.txt,text/plain,application/pdf" multiple>
+          <b style="font-size:28px">📄</b>
+          <strong>اسحب الملف هنا أو اضغط للاختيار</strong>
+          <span>PDF أو ملف نصي قابل للنسخ</span>
+        </label>
+        <div class="divider">أو اكتب الدرس مباشرة</div>
+        <textarea id="lesson" placeholder="الصق الدرس أو النص الذي تريد تلخيصه هنا..."></textarea>
+        <div class="start-row"><select id="level"><option>ابتدائي</option><option>إعدادي</option><option selected>ثانوي</option><option>جامعي</option></select><button class="primary" id="analyze">حلّل الدرس</button></div>
+      </section>
+      <aside class="card side">
+        <h2 class="card-title"><span class="icon-box">✦</span>أدوات المذاكرة</h2>
+        <div class="tool-grid">
+          <button class="tool" data-tool="summary"><i>≡</i><span>ملخص الدرس</span></button>
+          <button class="tool" data-tool="points"><i>✓</i><span>أهم النقاط</span></button>
+          <button class="tool" data-tool="explain"><i>◉</i><span>شرح الوحدة</span></button>
+          <button class="tool" data-tool="quiz"><i>؟</i><span>امتحان قصير</span></button>
+        </div>
+      </aside>
+    </div>
+    <section class="result" id="result"></section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script>
+    const $=s=>document.querySelector(s);
+    const file=$('#file'),lesson=$('#lesson'),result=$('#result'),toast=$('#toast');
+    let sourceText='', sourceName='';
+
+    function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(notify.t);notify.t=setTimeout(()=>toast.classList.remove('show'),2600)}
+    function escapeHtml(s){return s.replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+    function show(html){result.innerHTML=html;result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'start'})}
+    function text(){return (lesson.value||sourceText).trim()}
+    function language(s){const ar=(s.match(/[\u0600-\u06FF]/g)||[]).length,en=(s.match(/[A-Za-z]/g)||[]).length;return ar>=en?'ar':'en'}
+    function sentences(s){return s.replace(/\r/g,' ').split(/\n+|(?<=[.!?؟])\s+/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>8)}
+
+    async function readFile(){
+      sourceText='';
+      for(const f of file.files){
+        sourceName=f.name;
+        if(f.type.startsWith('text/')||/\.txt$/i.test(f.name)){
+          sourceText+=await f.text()+'\n';
+        }else if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+          try{
+            if(!window.pdfjsLib) throw Error('PDF_NOT_SUPPORTED');
+            pdfjsLib.GlobalWorkerOptions.workerSrc='/assets/pdfjs/pdf.worker.min.js';
+            const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+            for(let n=1;n<=pdf.numPages;n++){
+              const page=await pdf.getPage(n),content=await page.getTextContent();
+              const lines=[];let lastY=null;
+              for(const item of content.items){
+                const y=item.transform&&item.transform[5];
+                if(lastY!==null&&y!==null&&Math.abs(y-lastY)>3)lines.push('\n');
+                lines.push(item.str);lastY=y;
+              }
+              sourceText+=lines.join(' ').replace(/[ \t]{2,}/g,' ').replace(/\s+\n\s+/g,'\n').trim()+'\n\n';
+            }
+          }catch(e){notify('تعذر قراءة PDF. استخدم PDF قابل للنسخ أو ارفع ملف نصي.')}
+        }
+      }
+      lesson.value=sourceText;
+      notify(sourceText?'تم استخراج نص الدرس':'لم يُستخرج نص مقروء');
+    }
+    file.addEventListener('change',readFile);
+    $('#drop').addEventListener('dragover',e=>{e.preventDefault();$('#drop').classList.add('drag')});
+    $('#drop').addEventListener('dragleave',()=>$('#drop').classList.remove('drag'));
+    $('#drop').addEventListener('drop',e=>{e.preventDefault();$('#drop').classList.remove('drag');file.files=e.dataTransfer.files;readFile()});
+
+    function highlight(s,lang){
+      let out=escapeHtml(s);
+      const words=lang==='ar'?['الفكرة','الهدف','النتيجة','السبب','الأثر','القاعدة','المفهوم','الخطوة']:['main idea','result','reason','concept','key','important','step','conclusion'];
+      for(const word of words){out=out.replace(new RegExp(`(${word.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')})`,'giu'),'<mark>$1</mark>')}
+      return out;
+    }
+
+    function timer(done){
+      const loader=$('#analysisLoader'),ring=$('#loaderRing'),hint=$('#loaderHint'),duration=7;loader.classList.add('show');
+      let n=0;clearInterval(timer.t);
+      timer.t=setInterval(()=>{
+        n++;const pct=Math.min(100,Math.round(n/duration*100));ring.textContent=pct+'%';ring.style.setProperty('--p',pct*3.6+'deg');
+        if(pct>65)hint.textContent='بجهز النتيجة النهائية...';else if(pct>30)hint.textContent='بحدد الوحدات والنقاط المهمة...';
+        if(n>=duration){clearInterval(timer.t);const card=$('.loader-card'),image=$('#doneImage'),custom=localStorage.getItem('studyInHomeDoneImage');image.src=custom||'/timer-done.svg';card.classList.add('done');hint.textContent='جهزنا الدرس';setTimeout(()=>{loader.classList.remove('show');card.classList.remove('done');ring.textContent='0%';ring.style.setProperty('--p','0deg');hint.textContent='بقرأ النص وأرتب الوحدات بدقة...';done&&done()},900)}
+      },1000)
+    }
+
+    function buildSummary(){
+      const s=text();if(!s){notify('الصق الدرس أو ارفع PDF أولاً');lesson.focus();return}
+      const lang=language(s),units=sentences(s);
+      timer(()=>{
+        const extract=units.slice(0,lang==='ar'?6:7).join(' ');
+        const sourceLabel=sourceName?`<span dir="ltr">${escapeHtml(sourceName)}</span>`:(lang==='ar'?'النص الذي أدخلته':'Entered text');
+        show(lang==='ar'
+          ?`<h3>ملخص الدرس بالعربية</h3>
+            <p><mark>ملخص من نص PDF المصدر فقط:</mark></p>
+            <p>${highlight(extract,'ar')}</p>
+            <h3>النص الكامل المستخـرج من PDF</h3>
+            <details style="border:1px solid #e5dfd2;border-radius:12px;padding:12px">
+              <summary style="cursor:pointer;font-weight:800">اعرض النص الكامل</summary>
+              <p style="white-space:pre-wrap">${highlight(s,'ar')}</p>
+            </details>
+            <p><b>المصدر:</b> ${sourceLabel}</p>`
+          :`<h3>Lesson Summary in English</h3>
+            <p><mark>Summary from the PDF source text only:</mark></p>
+            <p>${highlight(extract,'en')}</p>
+            <h3>Full Text Extracted from PDF</h3>
+            <details style="border:1px solid #e5dfd2;border-radius:12px;padding:12px">
+              <summary style="cursor:pointer;font-weight:800">Show full text</summary>
+              <p style="white-space:pre-wrap">${highlight(s,'en')}</p>
+            </details>
+            <p><b>Source:</b> ${sourceLabel}</p>`);
+      });
+    }
+
+    function buildPoints(){
+      const s=text();if(!s){notify('الصق الدرس أو ارفع PDF أولاً');lesson.focus();return}
+      const lang=language(s),units=sentences(s).slice(0,8);
+      timer(()=>show(`<h3>${lang==='ar'?'أهم النقاط من المصدر':'Key Source Points'}</h3><ol>${units.map(x=>`<li>${highlight(x,lang)}</li>`).join('')}</ol>`));
+    }
+
+    function buildExplain(){
+      const s=text();if(!s){notify('الصق الدرس أو ارفع PDF أولاً');lesson.focus();return}
+      const lang=language(s),units=sentences(s);if(!units.length){notify('لم يتم العثور على نص مقروء');return}
+      timer(()=>{let i=0;function render(){
+        const pct=Math.round((i+1)/units.length*100);
+        show(`<h3>${lang==='ar'?'شرح الدرس وحدة بوحدة':'Step-by-Step Explanation'}</h3><div class="step-card"><div class="step-head"><span class="step-badge">${lang==='ar'?`الوحدة ${i+1} من ${units.length}`:`Step ${i+1} of ${units.length}`}</span><span>${pct}%</span></div><p>${highlight(units[i],lang)}</p></div><div class="step-progress"><div style="width:${pct}%"></div></div><div class="step-controls"><button class="secondary" style="color:var(--navy)" id="prev">← ${lang==='ar'?'السابق':'Previous'}</button><button class="primary" id="next">${i===units.length-1?(lang==='ar'?'انتهينا':'Done'):'→ '+(lang==='ar'?'التالي':'Next')}</button></div>`);
+        $('#prev').disabled=i===0;$('#prev').onclick=()=>{if(i>0){i--;render()}};
+        $('#next').onclick=()=>{if(i<units.length-1){i++;render()}else notify(lang==='ar'?'تمت مراجعة جميع الوحدات':'All steps reviewed')};
+      }render()});
+    }
+
+    function buildQuiz(){
+      const s=text();if(!s){notify('الصق الدرس أو ارفع PDF أولاً');lesson.focus();return}
+      const lang=language(s),units=sentences(s).slice(0,5);
+      timer(()=>{
+        const ar=lang==='ar';
+        const list=units.map((u,i)=>{
+          if(ar)return {level:i<2?1:i<4?2:3,q:`من نص الدرس: ما العبارة التي تعبر عن المعلومة؟`,options:[u,'عبارة لا تتعلق بالنص','معلومة مخالفة للنص','معلومة غير مذكورة'],answer:0};
+          return {level:i<2?1:i<4?2:3,q:'Which statement is supported by the source text?',options:[u,'This statement is unrelated','This statement contradicts the text','This information is not mentioned'],answer:0};
+        });
+        let html=`<h3>${ar?'امتحان من الأسهل للأصعب':'Quiz from Easy to Hard'}</h3><div class="quiz">`;
+        list.forEach((q,i)=>{html+=`<div class="question"><b>${i+1}. ${q.q}</b> <small>${ar?['سهل','متوسط','صعب'][q.level-1]:['Easy','Medium','Hard'][q.level-1]}</small><div class="options">`;q.options.forEach((o,j)=>html+=`<button class="option" data-q="${i}" data-a="${j}">${o}</button>`);html+='</div></div>'});
+        html+='</div>';show(html);
+        document.querySelectorAll('.option').forEach(btn=>btn.onclick=()=>{
+          const i=+btn.dataset.q,j=+btn.dataset.a,buttons=[...document.querySelectorAll(`[data-q="${i}"]`)];if(buttons.some(b=>b.classList.contains('correct')||b.classList.contains('wrong')))return;
+          if(j===list[i].answer){btn.classList.add('correct');notify(ar?'إجابة صحيحة':'Correct answer')}else{btn.classList.add('wrong');buttons[list[i].answer].classList.add('correct');notify(ar?'الإجابة الصحيحة ظاهرة':'The correct answer is highlighted')}
+        });
+      })
+    }
+
+    document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));({summary:buildSummary,quiz:buildQuiz,explain:buildExplain,points:buildPoints}[b.dataset.mode])()});
+    document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>({summary:buildSummary,quiz:buildQuiz,explain:buildExplain,points:buildPoints}[b.dataset.tool])());
+    $('#analyze').onclick=buildSummary;
+    $('#enterApp').onclick=()=>$('#introDua').classList.add('done');
+    $('#startButton').onclick=()=>$('#upload').scrollIntoView({behavior:'smooth'});
+    $('#focusButton').onclick=()=>notify('جاهز جلسة تركيز 25 دقيقة');
+    $('#bgButton').onclick=()=>$('#bgFile').click();
+    $('#bgFile').onchange=()=>{const f=$('#bgFile').files[0];if(!f)return;if(f.size>3*1024*1024){notify('اختار صورة أقل من 3 ميجا');return}const r=new FileReader();r.onload=()=>{try{localStorage.setItem('studyInHomeBackground',r.result);localStorage.setItem('studyInHomeDoneImage',r.result);document.documentElement.style.setProperty('--site-bg',`url("${r.result}")`);document.body.classList.add('with-bg');notify('تم تعيين الخلفية وصورة النهاية')}catch(e){notify('الصورة كبيرة جداً')}};r.readAsDataURL(f)};
+    const saved=localStorage.getItem('studyInHomeBackground');if(saved){document.documentElement.style.setProperty('--site-bg',`url("${saved}")`);document.body.classList.add('with-bg')}
+  </script>
+</body>
+</html>
